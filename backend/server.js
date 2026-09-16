@@ -21,6 +21,10 @@ const io = new Server(server, {
 app.use(cors());
 app.use(express.json());
 
+// API Endpoints
+const userRouter = require('./routes/userRoute');
+app.use('/api/user', userRouter);
+
 // Basic Route
 app.get('/', (req, res) => {
   res.send('Doctor Appointment System API is running...');
