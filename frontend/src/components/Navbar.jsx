@@ -10,8 +10,8 @@ const Navbar = () => {
   return (
     <div className='flex items-center justify-between text-sm py-4 mb-5 border-b border-b-gray-400'>
       <div onClick={() => navigate('/')} className='cursor-pointer flex items-center gap-2'>
-        <div className='w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl'>P</div>
-        <span className='font-bold text-xl tracking-wide text-gray-900'>Prescripto</span>
+        <div className='w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl'>C</div>
+        <span className='font-bold text-xl tracking-wide text-gray-900'>CarePoint</span>
       </div>
       
       <ul className='hidden md:flex items-start gap-5 font-medium'>

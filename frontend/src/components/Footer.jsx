@@ -9,11 +9,11 @@ const Footer = () => {
         {/* Left Section */}
         <div>
           <div className='flex items-center gap-2 mb-5'>
-            <div className='w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl'>P</div>
-            <span className='font-bold text-xl tracking-wide text-gray-900'>Prescripto</span>
+            <div className='w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl'>C</div>
+            <span className='font-bold text-xl tracking-wide text-gray-900'>CarePoint</span>
           </div>
           <p className='w-full md:w-2/3 text-gray-600 leading-6'>
-            Prescripto is a modern platform designed to make booking doctor appointments seamless and efficient. 
+            CarePoint is a modern platform designed to make booking doctor appointments seamless and efficient. 
             Our goal is to connect patients with top-rated medical professionals in their area, ensuring quality healthcare is just a click away.
           </p>
         </div>
@@ -34,7 +34,7 @@ const Footer = () => {
           <p className='text-xl font-medium mb-5 text-gray-900'>GET IN TOUCH</p>
           <ul className='flex flex-col gap-2 text-gray-600'>
             <li>+1-212-456-7890</li>
-            <li>support@prescripto.com</li>
+            <li>support@carepoint.com</li>
           </ul>
         </div>
       </div>
@@ -43,7 +43,7 @@ const Footer = () => {
       <div>
         <hr className='border-gray-200' />
         <p className='py-5 text-sm text-center text-gray-600'>
-          Copyright 2026 © Prescripto - All Right Reserved.
+          Copyright 2026 © CarePoint - All Right Reserved.
         </p>
       </div>
     </div>

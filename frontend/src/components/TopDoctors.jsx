@@ -19,8 +19,8 @@ const TopDoctors = () => {
             onClick={() => navigate(`/appointment/${item._id}`)}
             className='border border-blue-200 rounded-xl overflow-hidden cursor-pointer hover:translate-y-[-10px] transition-all duration-500 hover:shadow-xl'
           >
-            <div className='bg-blue-50 h-56 flex items-center justify-center text-gray-400 font-medium text-lg border-b border-blue-100'>
-              Doctor Image
+            <div className='bg-blue-50 flex items-center justify-center border-b border-blue-100 overflow-hidden'>
+              <img className='h-56 object-cover bg-blue-50' src={item.image} alt={item.name} />
             </div>
             <div className='p-4'>
               <div className='flex items-center gap-2 text-sm text-green-500 mb-2'>

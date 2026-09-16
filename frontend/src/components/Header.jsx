@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { assets } from '../assets/assets';
 
 const Header = () => {
   const navigate = useNavigate();
@@ -33,10 +34,7 @@ const Header = () => {
 
       {/* Right Side */}
       <div className='md:w-1/2 relative flex justify-center items-end pb-10 md:pb-0'>
-        {/* Placeholder for Hero Image */}
-        <div className='w-full max-w-md h-80 bg-blue-500 rounded-t-full flex items-center justify-center text-white/50 border-4 border-blue-400 shadow-xl'>
-           <p className='text-lg font-medium tracking-widest'>DOCTOR IMAGE</p>
-        </div>
+        <img className='w-full md:absolute bottom-0 h-auto rounded-lg' src={assets.hero_doc} alt="Hero" />
       </div>
     </div>
   );

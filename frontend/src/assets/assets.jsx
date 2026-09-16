@@ -1,4 +1,9 @@
 import React from 'react';
+import doc1 from './doc1.png';
+import doc2 from './doc2.png';
+import doc3 from './doc3.png';
+import doc4 from './doc4.png';
+import hero_doc from './hero_doc.png';
 import { 
   Stethoscope, 
   Brain, 
@@ -7,6 +12,10 @@ import {
   Heart, 
   Activity 
 } from 'lucide-react';
+
+export const assets = {
+  hero_doc
+};
 
 export const specialityData = [
   { speciality: 'General physician', icon: <Stethoscope className="w-10 h-10 text-primary mb-2" /> },
@@ -21,7 +30,7 @@ export const doctors = [
   {
     _id: 'doc1',
     name: 'Dr. Richard James',
-    image: '',
+    image: doc1,
     speciality: 'General physician',
     degree: 'MBBS',
     experience: '4 Years',
@@ -32,7 +41,7 @@ export const doctors = [
   {
     _id: 'doc2',
     name: 'Dr. Emily Larson',
-    image: '',
+    image: doc2,
     speciality: 'Gynecologist',
     degree: 'MBBS',
     experience: '3 Years',
@@ -43,7 +52,7 @@ export const doctors = [
   {
     _id: 'doc3',
     name: 'Dr. Sarah Patel',
-    image: '',
+    image: doc3,
     speciality: 'Dermatologist',
     degree: 'MBBS',
     experience: '1 Years',
@@ -54,7 +63,7 @@ export const doctors = [
   {
     _id: 'doc4',
     name: 'Dr. Christopher Lee',
-    image: '',
+    image: doc4,
     speciality: 'Pediatricians',
     degree: 'MBBS',
     experience: '2 Years',
