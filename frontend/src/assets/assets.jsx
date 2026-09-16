@@ -3,7 +3,13 @@ import doc1 from './doc1.png';
 import doc2 from './doc2.png';
 import doc3 from './doc3.png';
 import doc4 from './doc4.png';
+import doc5 from './doc5.png';
+import doc6 from './doc6.png';
+import doc7 from './doc7.png';
+import doc8 from './doc8.png';
+import doc9 from './doc9.png';
 import hero_doc from './hero_doc.png';
+import appointment_img from './appointment_img.png';
 import { 
   Stethoscope, 
   Brain, 
@@ -14,7 +20,8 @@ import {
 } from 'lucide-react';
 
 export const assets = {
-  hero_doc
+  hero_doc,
+  appointment_img
 };
 
 export const specialityData = [
@@ -70,5 +77,60 @@ export const doctors = [
     about: 'Dr. Christopher loves working with children and toddlers.',
     fees: 40,
     address: { line1: '47th Cross, Richmond', line2: 'Circle, Ring Road, London' }
+  },
+  {
+    _id: 'doc5',
+    name: 'Dr. Olivia Carter',
+    image: doc5,
+    speciality: 'Neurologist',
+    degree: 'MBBS, MD',
+    experience: '6 Years',
+    about: 'Dr. Olivia is an expert in diagnosing and treating disorders of the nervous system.',
+    fees: 80,
+    address: { line1: '55th Avenue, Health City', line2: 'East Wing, London' }
+  },
+  {
+    _id: 'doc6',
+    name: 'Dr. Andrew Williams',
+    image: doc6,
+    speciality: 'Gastroenterologist',
+    degree: 'MBBS, MS',
+    experience: '5 Years',
+    about: 'Dr. Andrew provides comprehensive care for digestive system disorders.',
+    fees: 70,
+    address: { line1: '12th Block, Medcenter', line2: 'West Wing, London' }
+  },
+  {
+    _id: 'doc7',
+    name: 'Dr. Michael Brown',
+    image: doc7,
+    speciality: 'General physician',
+    degree: 'MBBS',
+    experience: '8 Years',
+    about: 'Dr. Michael ensures you maintain optimal health with preventive checkups.',
+    fees: 55,
+    address: { line1: '21st Street, Kingsway', line2: 'Central Park, London' }
+  },
+  {
+    _id: 'doc8',
+    name: 'Dr. Anthony Green',
+    image: doc8,
+    speciality: 'Neurologist',
+    degree: 'MBBS, MD',
+    experience: '10 Years',
+    about: 'Dr. Anthony is a seasoned neurologist specializing in complex brain conditions.',
+    fees: 90,
+    address: { line1: 'Park Avenue, Queen St', line2: 'Sector 5, London' }
+  },
+  {
+    _id: 'doc9',
+    name: 'Dr. Sophia Miller',
+    image: doc9,
+    speciality: 'Gynecologist',
+    degree: 'MBBS, DGO',
+    experience: '7 Years',
+    about: 'Dr. Sophia specializes in women’s health and prenatal care.',
+    fees: 75,
+    address: { line1: 'Baker Street, North', line2: 'Suite 2B, London' }
   }
 ];
