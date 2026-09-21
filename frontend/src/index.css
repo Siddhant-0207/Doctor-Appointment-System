@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #5f6fff;
+  --color-secondary: #6b7280;
+}
+
 :root {
-  --primary: #3b82f6;
+  --primary: #5f6fff;
   --secondary: #6b7280;
 }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
+  font-family: "Outfit", "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: #1f2937;
 }
 
 code {

@@ -1,12 +1,14 @@
 {
-  "name": "backend",
+  "name": "carepoint-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "CarePoint — Doctor Appointment System API",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node scripts/seedDoctors.js"
   },
-  "keywords": [],
+  "keywords": ["carepoint", "doctor", "appointment"],
   "author": "",
   "license": "ISC",
   "type": "commonjs",

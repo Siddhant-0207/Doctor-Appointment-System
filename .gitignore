@@ -84,7 +84,9 @@ dist
 
 # Gatsby files
 .cache/
-public
+# Note: do not ignore frontend/public — Vite serves static assets from there
+frontend/dist/
+admin/dist/
 
 # vuepress build output
 .vuepress/dist

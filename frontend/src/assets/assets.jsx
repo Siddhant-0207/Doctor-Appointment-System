@@ -8,8 +8,14 @@ import doc6 from './doc6.png';
 import doc7 from './doc7.png';
 import doc8 from './doc8.png';
 import doc9 from './doc9.png';
+import doc10 from './doc10.png';
+import doc11 from './doc11.png';
+import doc12 from './doc12.png';
+import doc13 from './doc13.png';
+import doc14 from './doc14.png';
 import hero_doc from './hero_doc.png';
 import appointment_img from './appointment_img.png';
+import group_doctors from './group_doctors.png';
 import { 
   Stethoscope, 
   Brain, 
@@ -21,7 +27,8 @@ import {
 
 export const assets = {
   hero_doc,
-  appointment_img
+  appointment_img,
+  group_doctors
 };
 
 export const specialityData = [
@@ -132,5 +139,60 @@ export const doctors = [
     about: 'Dr. Sophia specializes in women’s health and prenatal care.',
     fees: 75,
     address: { line1: 'Baker Street, North', line2: 'Suite 2B, London' }
+  },
+  {
+    _id: 'doc10',
+    name: 'Dr. James Wilson',
+    image: doc10,
+    speciality: 'Dermatologist',
+    degree: 'MBBS, MD',
+    experience: '5 Years',
+    about: 'Dr. James is dedicated to providing advanced skincare solutions and cosmetic treatments.',
+    fees: 65,
+    address: { line1: '9th Lane, Greenfield', line2: 'West End, London' }
+  },
+  {
+    _id: 'doc11',
+    name: 'Dr. Laura Mitchell',
+    image: doc11,
+    speciality: 'Gynecologist',
+    degree: 'MBBS, DGO',
+    experience: '4 Years',
+    about: 'Dr. Laura specializes in women health and reproductive medicine.',
+    fees: 55,
+    address: { line1: '14th Cross, Oakwood', line2: 'South Park, London' }
+  },
+  {
+    _id: 'doc12',
+    name: 'Dr. Arjun Mehta',
+    image: doc12,
+    speciality: 'Pediatricians',
+    degree: 'MBBS, DCH',
+    experience: '3 Years',
+    about: 'Dr. Arjun is passionate about child healthcare and early development.',
+    fees: 45,
+    address: { line1: '3rd Block, Sunrise', line2: 'North Gate, London' }
+  },
+  {
+    _id: 'doc13',
+    name: 'Dr. Daniel Martinez',
+    image: doc13,
+    speciality: 'General physician',
+    degree: 'MBBS',
+    experience: '6 Years',
+    about: 'Dr. Daniel provides holistic primary care with a focus on patient wellness.',
+    fees: 50,
+    address: { line1: 'Elm Street, Downtown', line2: 'Block A, London' }
+  },
+  {
+    _id: 'doc14',
+    name: 'Dr. Priya Sharma',
+    image: doc14,
+    speciality: 'Gastroenterologist',
+    degree: 'MBBS, DM',
+    experience: '9 Years',
+    about: 'Dr. Priya is an expert in diagnosing and treating gastrointestinal conditions.',
+    fees: 85,
+    address: { line1: 'Maple Road, Central', line2: 'Tower B, London' }
   }
 ];

@@ -1,30 +1,65 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { doctors } from '../assets/assets';
+import React, { useContext, useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import axios from 'axios';
 import { Info } from 'lucide-react';
+import { AppContext } from '../context/AppContext';
 
 const Appointment = () => {
   const { docId } = useParams();
+  const navigate = useNavigate();
+  const { doctors, currencySymbol, backendUrl, token } = useContext(AppContext);
+
   const [docInfo, setDocInfo] = useState(null);
   const [docSlots, setDocSlots] = useState([]);
   const [slotIndex, setSlotIndex] = useState(0);
   const [slotTime, setSlotTime] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const daysOfWeek = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
-  const fetchDocInfo = () => {
-    const docInfo = doctors.find(doc => doc._id === docId);
-    setDocInfo(docInfo);
+  const fetchDocInfo = async () => {
+    setLoading(true);
+    setError('');
+
+    try {
+      // Always fetch by id so slots_booked is included for availability filtering
+      const { data } = await axios.get(`${backendUrl}/api/doctor/${docId}`);
+      if (data.success) {
+        setDocInfo(data.doctor);
+      } else {
+        // Fallback to context list if API fails mid-dev
+        const fromContext = doctors.find((doc) => doc._id === docId);
+        if (fromContext) {
+          setDocInfo(fromContext);
+        } else {
+          setError(data.message || 'Doctor not found');
+        }
+      }
+    } catch (err) {
+      const fromContext = doctors.find((doc) => doc._id === docId);
+      if (fromContext) {
+        setDocInfo(fromContext);
+      } else {
+        setError(err.response?.data?.message || 'Doctor not found');
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   const getAvailableSlots = () => {
-    setDocSlots([]);
-    let today = new Date();
+    if (!docInfo) return;
+
+    const slotsBooked = docInfo.slots_booked || {};
+    const allSlots = [];
+    const today = new Date();
+
     for (let i = 0; i < 7; i++) {
-      let currentDate = new Date(today);
+      const currentDate = new Date(today);
       currentDate.setDate(today.getDate() + i);
-      let endTime = new Date(today);
-      endTime.setDate(today.getDate() + i);
+
+      const endTime = new Date(currentDate);
       endTime.setHours(21, 0, 0, 0);
 
       if (today.getDate() === currentDate.getDate()) {
@@ -35,35 +70,80 @@ const Appointment = () => {
         currentDate.setMinutes(0);
       }
 
-      let timeSlots = [];
-      while (currentDate < endTime) {
-        let formattedTime = currentDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        timeSlots.push({
-          datetime: new Date(currentDate),
-          time: formattedTime
+      const day = currentDate.getDate();
+      const month = currentDate.getMonth() + 1;
+      const year = currentDate.getFullYear();
+      const slotDateKey = `${day}_${month}_${year}`;
+      const bookedTimes = slotsBooked[slotDateKey] || [];
+
+      const timeSlots = [];
+      const cursor = new Date(currentDate);
+
+      while (cursor < endTime) {
+        const formattedTime = cursor.toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit'
         });
-        currentDate.setMinutes(currentDate.getMinutes() + 30);
+
+        if (!bookedTimes.includes(formattedTime)) {
+          timeSlots.push({
+            datetime: new Date(cursor),
+            time: formattedTime,
+            slotDate: slotDateKey
+          });
+        }
+
+        cursor.setMinutes(cursor.getMinutes() + 30);
       }
-      setDocSlots(prev => ([...prev, timeSlots]));
+
+      allSlots.push(timeSlots);
     }
+
+    setDocSlots(allSlots);
   };
 
   useEffect(() => {
     fetchDocInfo();
-  }, [docId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [docId, doctors]);
 
   useEffect(() => {
-    if (docInfo) getAvailableSlots();
+    if (docInfo) {
+      setSlotTime('');
+      setSlotIndex(0);
+      getAvailableSlots();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [docInfo]);
 
-  return docInfo && (
+  const bookAppointment = () => {
+    if (!token) {
+      navigate('/login');
+      return;
+    }
+    if (!slotTime) {
+      setError('Please select a time slot');
+      return;
+    }
+    // Booking API lands in the next feature slice
+    setError('Booking API coming next — auth and doctor data are ready.');
+  };
+
+  if (loading) {
+    return <p className='text-center text-gray-500 py-20'>Loading doctor...</p>;
+  }
+
+  if (!docInfo) {
+    return <p className='text-center text-red-500 py-20'>{error || 'Doctor not found'}</p>;
+  }
+
+  return (
     <div>
-      {/* Doctor Details */}
       <div className='flex flex-col sm:flex-row gap-4'>
         <div>
-          <img className='bg-primary w-full sm:max-w-72 rounded-lg' src={docInfo.image} alt="" />
+          <img className='bg-primary w-full sm:max-w-72 rounded-lg' src={docInfo.image} alt={docInfo.name} />
         </div>
-        
+
         <div className='flex-1 border border-gray-400 rounded-lg p-8 py-7 bg-white mx-2 sm:mx-0 mt-[-80px] sm:mt-0 relative'>
           <p className='flex items-center gap-2 text-2xl font-medium text-gray-900'>
             {docInfo.name}
@@ -72,7 +152,7 @@ const Appointment = () => {
             <p>{docInfo.degree} - {docInfo.speciality}</p>
             <button className='py-0.5 px-2 border text-xs rounded-full'>{docInfo.experience}</button>
           </div>
-          
+
           <div className='mt-3'>
             <p className='flex items-center gap-1 text-sm font-medium text-gray-900 mt-3'>
               About <Info className='w-4 h-4' />
@@ -81,33 +161,35 @@ const Appointment = () => {
               {docInfo.about}
             </p>
           </div>
-          
+
           <p className='text-gray-500 font-medium mt-4'>
-            Appointment fee: <span className='text-gray-900'>${docInfo.fees}</span>
+            Appointment fee:{' '}
+            <span className='text-gray-900'>{currencySymbol}{docInfo.fees}</span>
           </p>
         </div>
       </div>
 
-      {/* Booking Slots */}
       <div className='sm:ml-72 sm:pl-4 mt-4 font-medium text-gray-700'>
         <p>Booking slots</p>
         <div className='flex gap-3 items-center w-full overflow-x-scroll mt-4'>
-          {docSlots.length && docSlots.map((item, index) => (
-            <div 
-              key={index} 
-              onClick={() => setSlotIndex(index)} 
-              className={`text-center py-6 min-w-16 rounded-full cursor-pointer ${slotIndex === index ? 'bg-primary text-white' : 'border border-gray-200'}`}
-            >
-              <p>{item[0] && daysOfWeek[item[0].datetime.getDay()]}</p>
-              <p>{item[0] && item[0].datetime.getDate()}</p>
-            </div>
+          {docSlots.length > 0 && docSlots.map((item, index) => (
+            item.length > 0 && (
+              <div
+                key={index}
+                onClick={() => { setSlotIndex(index); setSlotTime(''); }}
+                className={`text-center py-6 min-w-16 rounded-full cursor-pointer ${slotIndex === index ? 'bg-primary text-white' : 'border border-gray-200'}`}
+              >
+                <p>{daysOfWeek[item[0].datetime.getDay()]}</p>
+                <p>{item[0].datetime.getDate()}</p>
+              </div>
+            )
           ))}
         </div>
-        
+
         <div className='flex items-center gap-3 w-full overflow-x-scroll mt-4'>
-          {docSlots.length && docSlots[slotIndex].map((item, index) => (
-            <p 
-              key={index} 
+          {docSlots.length > 0 && docSlots[slotIndex]?.map((item, index) => (
+            <p
+              key={index}
               onClick={() => setSlotTime(item.time)}
               className={`text-sm font-light flex-shrink-0 px-5 py-2 rounded-full cursor-pointer ${item.time === slotTime ? 'bg-primary text-white' : 'text-gray-400 border border-gray-300'}`}
             >
@@ -115,8 +197,13 @@ const Appointment = () => {
             </p>
           ))}
         </div>
-        
-        <button className='bg-primary text-white text-sm font-light px-14 py-3 rounded-full mt-6 hover:scale-105 transition-all'>
+
+        {error && <p className='text-red-500 text-sm mt-3'>{error}</p>}
+
+        <button
+          onClick={bookAppointment}
+          className='bg-primary text-white text-sm font-light px-14 py-3 rounded-full mt-6 hover:scale-105 transition-all'
+        >
           Book an appointment
         </button>
       </div>

@@ -2,44 +2,67 @@ const userModel = require('../models/userModel');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
-// API to register user
+const createToken = (payload) =>
+  jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '7d' });
+
+// API to register patient on CarePoint
 const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
-      return res.status(400).json({ success: false, message: "Missing Details" });
+      return res.status(400).json({ success: false, message: 'Missing Details' });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ success: false, message: 'Password must be at least 6 characters' });
+    }
+
+    const existing = await userModel.findOne({ email });
+    if (existing) {
+      return res.status(409).json({ success: false, message: 'Email already registered' });
     }
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    const userData = {
+    const user = await userModel.create({
       name,
       email,
-      password: hashedPassword
-    };
+      password: hashedPassword,
+      role: 'patient'
+    });
 
-    const newUser = new userModel(userData);
-    const user = await newUser.save();
+    const token = createToken({ id: user._id, role: user.role });
 
-    const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
-
-    res.status(201).json({ success: true, token });
-
+    res.status(201).json({
+      success: true,
+      token,
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        image: user.image,
+        phone: user.phone,
+        address: user.address,
+        gender: user.gender,
+        dob: user.dob
+      }
+    });
   } catch (error) {
     console.log(error);
     res.status(500).json({ success: false, message: error.message });
   }
-}
+};
 
-// API for user login
+// API for patient login
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
-    
+
     if (!email || !password) {
-      return res.status(400).json({ success: false, message: "Missing Details" });
+      return res.status(400).json({ success: false, message: 'Missing Details' });
     }
 
     const user = await userModel.findOne({ email });
@@ -48,41 +71,126 @@ const loginUser = async (req, res) => {
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
-    
-    if (isMatch) {
-      const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
-      res.status(200).json({ success: true, token });
-    } else {
-      res.status(401).json({ success: false, message: "Invalid credentials" });
+    if (!isMatch) {
+      return res.status(401).json({ success: false, message: 'Invalid credentials' });
     }
 
+    const token = createToken({ id: user._id, role: user.role });
+
+    res.status(200).json({
+      success: true,
+      token,
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        image: user.image,
+        phone: user.phone,
+        address: user.address,
+        gender: user.gender,
+        dob: user.dob
+      }
+    });
   } catch (error) {
     console.log(error);
     res.status(500).json({ success: false, message: error.message });
   }
-}
+};
 
-// API for admin login (Hardcoded or based on special role in DB)
+// API for CarePoint admin login
 const loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
-    // For demo purposes, we can hardcode admin credentials via ENV variables
-    // or look for a user with role 'admin'
-    if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) {
-        const token = jwt.sign({ email, role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '7d' });
-        res.status(200).json({ success: true, token });
-    } else {
-        const user = await userModel.findOne({ email, role: 'admin' });
-        if (user && await bcrypt.compare(password, user.password)) {
-            const token = jwt.sign({ id: user._id, role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '7d' });
-            return res.status(200).json({ success: true, token });
-        }
-        res.status(401).json({ success: false, message: "Invalid admin credentials" });
+
+    if (!email || !password) {
+      return res.status(400).json({ success: false, message: 'Missing Details' });
     }
+
+    // ENV-based admin (always include a stable id in the token)
+    if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) {
+      const token = createToken({
+        id: 'carepoint-env-admin',
+        email,
+        role: 'admin'
+      });
+      return res.status(200).json({
+        success: true,
+        token,
+        user: { name: 'CarePoint Admin', email, role: 'admin' }
+      });
+    }
+
+    const user = await userModel.findOne({ email, role: 'admin' });
+    if (user && (await bcrypt.compare(password, user.password))) {
+      const token = createToken({ id: user._id, email: user.email, role: 'admin' });
+      return res.status(200).json({
+        success: true,
+        token,
+        user: {
+          _id: user._id,
+          name: user.name,
+          email: user.email,
+          role: user.role
+        }
+      });
+    }
+
+    res.status(401).json({ success: false, message: 'Invalid admin credentials' });
   } catch (error) {
     console.log(error);
     res.status(500).json({ success: false, message: error.message });
   }
-}
+};
 
-module.exports = { registerUser, loginUser, loginAdmin };
+// Get logged-in user profile
+const getProfile = async (req, res) => {
+  try {
+    const userId = req.userId;
+    const user = await userModel.findById(userId).select('-password');
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+    res.status(200).json({ success: true, user });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// Update logged-in user profile
+const updateProfile = async (req, res) => {
+  try {
+    const userId = req.userId;
+    const { name, phone, address, gender, dob, image } = req.body;
+
+    const updates = {};
+    if (name !== undefined) updates.name = name;
+    if (phone !== undefined) updates.phone = phone;
+    if (address !== undefined) updates.address = address;
+    if (gender !== undefined) updates.gender = gender;
+    if (dob !== undefined) updates.dob = dob;
+    if (image !== undefined) updates.image = image;
+
+    const user = await userModel
+      .findByIdAndUpdate(userId, updates, { new: true })
+      .select('-password');
+
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    res.status(200).json({ success: true, user, message: 'Profile updated' });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+module.exports = {
+  registerUser,
+  loginUser,
+  loginAdmin,
+  getProfile,
+  updateProfile
+};
