@@ -7,14 +7,16 @@ import { AppContext } from '../context/AppContext';
 const Appointment = () => {
   const { docId } = useParams();
   const navigate = useNavigate();
-  const { doctors, currencySymbol, backendUrl, token } = useContext(AppContext);
+  const { doctors, currencySymbol, backendUrl, token, getDoctorsData } = useContext(AppContext);
 
   const [docInfo, setDocInfo] = useState(null);
   const [docSlots, setDocSlots] = useState([]);
   const [slotIndex, setSlotIndex] = useState(0);
   const [slotTime, setSlotTime] = useState('');
   const [loading, setLoading] = useState(true);
+  const [booking, setBooking] = useState(false);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
 
   const daysOfWeek = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
@@ -23,29 +25,31 @@ const Appointment = () => {
     setError('');
 
     try {
-      // Always fetch by id so slots_booked is included for availability filtering
       const { data } = await axios.get(`${backendUrl}/api/doctor/${docId}`);
       if (data.success) {
         setDocInfo(data.doctor);
       } else {
-        // Fallback to context list if API fails mid-dev
         const fromContext = doctors.find((doc) => doc._id === docId);
-        if (fromContext) {
-          setDocInfo(fromContext);
-        } else {
-          setError(data.message || 'Doctor not found');
-        }
+        if (fromContext) setDocInfo(fromContext);
+        else setError(data.message || 'Doctor not found');
       }
     } catch (err) {
       const fromContext = doctors.find((doc) => doc._id === docId);
-      if (fromContext) {
-        setDocInfo(fromContext);
-      } else {
-        setError(err.response?.data?.message || 'Doctor not found');
-      }
+      if (fromContext) setDocInfo(fromContext);
+      else setError(err.response?.data?.message || 'Doctor not found');
     } finally {
       setLoading(false);
     }
+  };
+
+  const formatSlotTime = (date) => {
+    let hours = date.getHours();
+    const minutes = date.getMinutes();
+    const period = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    if (hours === 0) hours = 12;
+    const mm = minutes < 10 ? `0${minutes}` : String(minutes);
+    return `${hours}:${mm} ${period}`;
   };
 
   const getAvailableSlots = () => {
@@ -80,10 +84,7 @@ const Appointment = () => {
       const cursor = new Date(currentDate);
 
       while (cursor < endTime) {
-        const formattedTime = cursor.toLocaleTimeString([], {
-          hour: '2-digit',
-          minute: '2-digit'
-        });
+        const formattedTime = formatSlotTime(cursor);
 
         if (!bookedTimes.includes(formattedTime)) {
           timeSlots.push({
@@ -116,17 +117,47 @@ const Appointment = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [docInfo]);
 
-  const bookAppointment = () => {
+  const bookAppointment = async () => {
+    setError('');
+    setSuccess('');
+
     if (!token) {
       navigate('/login');
       return;
     }
-    if (!slotTime) {
+
+    const selected = docSlots[slotIndex]?.find((s) => s.time === slotTime);
+    if (!selected) {
       setError('Please select a time slot');
       return;
     }
-    // Booking API lands in the next feature slice
-    setError('Booking API coming next — auth and doctor data are ready.');
+
+    setBooking(true);
+    try {
+      const { data } = await axios.post(
+        `${backendUrl}/api/appointment/book`,
+        {
+          docId,
+          slotDate: selected.slotDate,
+          slotTime: selected.time
+        },
+        { headers: { token } }
+      );
+
+      if (data.success) {
+        setSuccess('Appointment booked on CarePoint!');
+        await getDoctorsData();
+        setTimeout(() => navigate('/my-appointments'), 800);
+      } else {
+        setError(data.message || 'Booking failed');
+        fetchDocInfo();
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || 'Booking failed');
+      fetchDocInfo();
+    } finally {
+      setBooking(false);
+    }
   };
 
   if (loading) {
@@ -199,12 +230,14 @@ const Appointment = () => {
         </div>
 
         {error && <p className='text-red-500 text-sm mt-3'>{error}</p>}
+        {success && <p className='text-green-600 text-sm mt-3'>{success}</p>}
 
         <button
           onClick={bookAppointment}
-          className='bg-primary text-white text-sm font-light px-14 py-3 rounded-full mt-6 hover:scale-105 transition-all'
+          disabled={booking}
+          className='bg-primary text-white text-sm font-light px-14 py-3 rounded-full mt-6 hover:scale-105 transition-all disabled:opacity-60'
         >
-          Book an appointment
+          {booking ? 'Booking...' : 'Book an appointment'}
         </button>
       </div>
     </div>

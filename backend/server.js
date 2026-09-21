@@ -24,9 +24,11 @@ app.use(express.json({ limit: '10mb' }));
 
 const userRouter = require('./routes/userRoute');
 const doctorRouter = require('./routes/doctorRoute');
+const appointmentRouter = require('./routes/appointmentRoute');
 
 app.use('/api/user', userRouter);
 app.use('/api/doctor', doctorRouter);
+app.use('/api/appointment', appointmentRouter);
 
 app.get('/', (req, res) => {
   res.send('CarePoint API is running...');
