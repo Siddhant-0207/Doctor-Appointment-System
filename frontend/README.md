@@ -1,16 +1,38 @@
-# React + Vite
+# CarePoint Patient Portal Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This is the patient-facing web application for **CarePoint — Doctor Appointment System**, built with React 19, Vite, and Tailwind CSS v4.
 
-Currently, two official plugins are available:
+## 🚀 Quick Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 1. Install Dependencies
+```bash
+npm install
+```
 
-## React Compiler
+### 2. Environment Setup
+Create a `.env` file in the `frontend` folder:
+```env
+VITE_BACKEND_URL=http://localhost:5000
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 3. Start Development Server
+```bash
+npm run dev
+```
+Application will run on `http://localhost:5173`.
 
-## Expanding the Oxlint configuration
+## 🛠 Tech Stack
+- **React 19**
+- **Vite 6**
+- **Tailwind CSS v4**
+- **React Router v7**
+- **Lucide Icons**
+- **Stripe & Razorpay JS SDKs**
+- **Socket.io Client**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 📄 Main Pages
+- `Home.jsx`: Hero banner, specialty menu, top doctors, registration banner.
+- `Doctors.jsx`: Filterable doctor list by specialty.
+- `Appointment.jsx`: Doctor details, slot picker, and booking mechanism.
+- `MyAppointments.jsx`: Patient dashboard to view appointments, make online payments, cancel bookings, and download PDF prescriptions.
+- `MyProfile.jsx`: User profile editor with avatar upload.

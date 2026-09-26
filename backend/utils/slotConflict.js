@@ -1,5 +1,5 @@
 /**
- * CarePoint — Slot conflict utilities (DSA talking point)
+ * CarePoint — Slot conflict utilitie
  *
  * Appointments are stored as discrete time intervals of fixed length
  * (default 30 minutes). We treat each booked slot as a half-open interval

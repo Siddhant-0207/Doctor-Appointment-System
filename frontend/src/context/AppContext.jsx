@@ -1,5 +1,6 @@
 import { createContext, useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
+import { io } from 'socket.io-client';
 
 export const AppContext = createContext();
 
@@ -12,8 +13,21 @@ const AppContextProvider = ({ children }) => {
   const [doctorsLoading, setDoctorsLoading] = useState(false);
   const [doctorsError, setDoctorsError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
+  const [notifications, setNotifications] = useState([]);
 
   const currencySymbol = '$';
+
+  const addNotification = (message, type = 'info') => {
+    const id = Date.now() + Math.random();
+    setNotifications((prev) => [...prev, { id, message, type }]);
+    setTimeout(() => {
+      setNotifications((prev) => prev.filter((n) => n.id !== id));
+    }, 6000);
+  };
+
+  const removeNotification = (id) => {
+    setNotifications((prev) => prev.filter((n) => n.id !== id));
+  };
 
   const loadUserProfile = useCallback(async (activeToken = token) => {
     if (!activeToken) {
@@ -31,7 +45,6 @@ const AppContextProvider = ({ children }) => {
       }
     } catch (error) {
       console.error(error);
-      // Invalid / expired token
       localStorage.removeItem('carepoint_token');
       setToken('');
       setUserData(null);
@@ -108,6 +121,41 @@ const AppContextProvider = ({ children }) => {
     setUserData(null);
   };
 
+  const getAiRecommendation = async (symptoms) => {
+    try {
+      const { data } = await axios.post(`${backendUrl}/api/ai/recommend`, { symptoms });
+      return data;
+    } catch (err) {
+      return {
+        success: false,
+        message: err.response?.data?.message || 'AI service temporarily unavailable'
+      };
+    }
+  };
+
+  const chatCareNavigator = async (message, history = []) => {
+    try {
+      const headers = token ? { token } : {};
+      const { data } = await axios.post(
+        `${backendUrl}/api/ai/chat`,
+        { message, history },
+        { headers }
+      );
+      return data;
+    } catch (err) {
+      return {
+        success: false,
+        reply: "Care Navigator is temporarily unavailable. Please try again shortly."
+      };
+    }
+  };
+
+  const slotDateFormat = (slotDate) => {
+    if (!slotDate) return '';
+    const [d, m, y] = slotDate.split('_');
+    return `${d}/${m}/${y}`;
+  };
+
   useEffect(() => {
     getDoctorsData();
   }, [getDoctorsData]);
@@ -119,6 +167,38 @@ const AppContextProvider = ({ children }) => {
       setUserData(null);
     }
   }, [token, loadUserProfile]);
+
+  useEffect(() => {
+    const socket = io(backendUrl);
+
+    if (userData?._id) {
+      socket.emit('join', userData._id);
+    }
+
+    socket.on('appointmentBooked', (data) => {
+      addNotification(data.message || 'Appointment booked successfully!', 'success');
+    });
+
+    socket.on('appointmentCancelled', (data) => {
+      addNotification(data.message || 'An appointment has been cancelled.', 'warning');
+    });
+
+    socket.on('appointmentCompleted', (data) => {
+      addNotification(data.message || 'Your appointment has been marked completed.', 'success');
+    });
+
+    socket.on('prescriptionUploaded', (data) => {
+      addNotification(data.message || 'New prescription uploaded by your doctor.', 'info');
+    });
+
+    socket.on('paymentConfirmed', (data) => {
+      addNotification(data.message || 'Payment confirmed successfully.', 'success');
+    });
+
+    return () => {
+      socket.disconnect();
+    };
+  }, [userData]);
 
   const value = {
     backendUrl,
@@ -135,7 +215,12 @@ const AppContextProvider = ({ children }) => {
     loadUserProfile,
     login,
     register,
-    logout
+    logout,
+    notifications,
+    removeNotification,
+    getAiRecommendation,
+    chatCareNavigator,
+    slotDateFormat
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

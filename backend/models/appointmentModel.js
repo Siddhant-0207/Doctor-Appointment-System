@@ -8,13 +8,15 @@ const appointmentSchema = new mongoose.Schema({
   userData: { type: Object, required: true },
   doctorData: { type: Object, required: true },
   amount: { type: Number, required: true },
-  date: { type: Number, required: true }, // Timestamp
+  date: { type: Number, required: true },
   cancelled: { type: Boolean, default: false },
   payment: { type: Boolean, default: false },
-  isCompleted: { type: Boolean, default: false }
+  isCompleted: { type: Boolean, default: false },
+  hasPrescription: { type: Boolean, default: false },
+  isReviewed: { type: Boolean, default: false }
 }, {
   timestamps: true
 });
 
-const appointmentModel = mongoose.model('appointment', appointmentSchema);
+const appointmentModel = mongoose.models.appointment || mongoose.model('appointment', appointmentSchema);
 module.exports = appointmentModel;
