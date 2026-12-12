@@ -15,7 +15,7 @@ const AddDoctor = () => {
   const [degree, setDegree] = useState('');
   const [address1, setAddress1] = useState('');
   const [address2, setAddress2] = useState('');
-  const [location, setLocation] = useState('Central Clinic');
+  const [location, setLocation] = useState('Bengaluru');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -175,7 +175,7 @@ const AddDoctor = () => {
                 value={fees}
                 className='border rounded px-3 py-2'
                 type='number'
-                placeholder='50'
+                placeholder='350'
                 required
               />
             </div>

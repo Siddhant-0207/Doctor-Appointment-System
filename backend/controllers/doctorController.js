@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const doctorModel = require('../models/doctorModel');
@@ -59,6 +60,13 @@ const loginDoctor = async (req, res) => {
     const { email, password } = req.body;
     if (!email || !password) {
       return res.status(400).json({ success: false, message: 'Missing Details' });
+    }
+
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        success: false,
+        message: 'Database is not connected. Please whitelist your IP in MongoDB Atlas (Network Access) or check MONGODB_URI in backend/.env.'
+      });
     }
 
     const user = await userModel.findOne({ email, role: 'doctor' });
@@ -228,7 +236,7 @@ const doctorProfile = async (req, res) => {
   try {
     const doctorId = req.doctorId;
     const profile = await doctorModel.findById(doctorId).select('-slots_booked');
-    res.status(200).json({ success: true, profile });
+    res.status(200).json({ success: true, profile, profileData: profile });
   } catch (error) {
     console.log(error);
     res.status(500).json({ success: false, message: error.message });

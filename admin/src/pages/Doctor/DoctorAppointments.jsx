@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
-import { CheckCircle, XCircle, FileText, Plus, Trash2 } from 'lucide-react';
+import { X, Check, FileText, Plus, Trash2 } from 'lucide-react';
 import { DoctorContext } from '../../context/DoctorContext';
 import { AppContext } from '../../context/AppContext';
 
@@ -15,7 +15,7 @@ const DoctorAppointments = () => {
     loading
   } = useContext(DoctorContext);
 
-  const { currencySymbol, slotDateFormat } = useContext(AppContext);
+  const { currencySymbol, slotDateFormat, calculateAge } = useContext(AppContext);
 
   const [activePrescriptionAppt, setActivePrescriptionAppt] = useState(null);
   const [diagnosis, setDiagnosis] = useState('');
@@ -94,88 +94,99 @@ const DoctorAppointments = () => {
   };
 
   return (
-    <div className='w-full max-w-6xl m-5'>
-      <p className='mb-3 text-lg font-medium text-gray-800'>Doctor Appointments</p>
+    <div className='w-full max-w-6xl m-4 sm:m-6'>
+      <p className='mb-4 text-lg font-semibold text-gray-800'>All Appointments</p>
 
-      <div className='bg-white border rounded-xl text-sm max-h-[80vh] overflow-y-scroll shadow-sm'>
-        <div className='max-sm:hidden grid grid-cols-[0.5fr_2fr_1fr_1fr_3fr_1fr_2fr] gap-1 py-3.5 px-6 border-b bg-gray-50 text-gray-600 font-medium text-xs'>
+      <div className='bg-white border border-gray-100 rounded-xl text-sm max-h-[80vh] overflow-y-auto shadow-sm'>
+        {/* Table Header matching Photo 3 */}
+        <div className='hidden sm:grid grid-cols-[0.5fr_2.5fr_1.5fr_1fr_3fr_1fr_1.5fr] items-center py-4 px-6 border-b border-gray-100 bg-white text-gray-700 font-medium text-xs'>
           <p>#</p>
           <p>Patient</p>
           <p>Payment</p>
           <p>Age</p>
           <p>Date & Time</p>
-          <p>Fee</p>
+          <p>Fees</p>
           <p>Action</p>
         </div>
 
         {loading && appointments.length === 0 && (
-          <p className='p-6 text-center text-gray-400'>Loading appointments...</p>
+          <p className='p-8 text-center text-gray-400 text-sm'>Loading appointments...</p>
         )}
 
         {!loading && appointments.length === 0 && (
-          <p className='p-6 text-center text-gray-400'>No appointments scheduled yet.</p>
+          <p className='p-8 text-center text-gray-400 text-sm'>No appointments scheduled yet.</p>
         )}
 
         {appointments.map((item, index) => (
           <div
             key={item._id}
-            className='flex flex-wrap justify-between max-sm:gap-5 max-sm:text-base sm:grid grid-cols-[0.5fr_2fr_1fr_1fr_3fr_1fr_2fr] gap-1 items-center text-gray-600 py-3.5 px-6 border-b hover:bg-gray-50 transition-colors text-xs'
+            className='flex flex-wrap justify-between max-sm:gap-3 sm:grid sm:grid-cols-[0.5fr_2.5fr_1.5fr_1fr_3fr_1fr_1.5fr] items-center text-gray-600 py-3.5 px-6 border-b border-gray-50 hover:bg-gray-50/70 transition-colors text-xs'
           >
-            <p className='max-sm:hidden'>{index + 1}</p>
-            <div className='flex items-center gap-2'>
+            <p className='max-sm:hidden text-gray-400 font-medium'>{index + 1}</p>
+
+            {/* Patient Name & Avatar */}
+            <div className='flex items-center gap-2.5'>
               <img
                 src={item.userData?.image || '/doctors/doc1.png'}
-                className='w-8 h-8 rounded-full object-cover bg-gray-200'
+                className='w-8 h-8 rounded-full object-cover bg-gray-100 border border-gray-100'
                 alt=''
               />
-              <p className='font-medium text-gray-800'>{item.userData?.name}</p>
+              <p className='font-medium text-gray-800'>{item.userData?.name || 'Patient'}</p>
             </div>
+
+            {/* Payment Badge matching Photo 3 */}
             <div>
-              <p
-                className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
-                  item.payment ? 'bg-green-50 text-green-700' : 'bg-amber-50 text-amber-700'
-                }`}
-              >
-                {item.payment ? 'Online Paid' : 'Cash on Visit'}
-              </p>
+              <span className='inline-block border border-gray-300 px-3 py-0.5 rounded-full text-[11px] font-medium text-gray-600 tracking-wider'>
+                {item.payment ? 'ONLINE' : 'CASH'}
+              </span>
             </div>
-            <p className='max-sm:hidden'>{item.userData?.gender || 'N/A'}</p>
-            <p>
+
+            {/* Age */}
+            <p className='max-sm:hidden font-medium text-gray-600'>
+              {calculateAge(item.userData?.dob)}
+            </p>
+
+            {/* Date & Time */}
+            <p className='font-medium text-gray-700'>
               {slotDateFormat(item.slotDate)}, {item.slotTime}
             </p>
+
+            {/* Fee */}
             <p className='font-semibold text-gray-800'>
               {currencySymbol}{item.amount}
             </p>
 
-            <div className='flex items-center gap-2'>
+            {/* Action */}
+            <div>
               {item.cancelled ? (
-                <p className='text-red-500 font-medium'>Cancelled</p>
+                <span className='text-red-400 font-medium'>Cancelled</span>
               ) : item.isCompleted ? (
                 <div className='flex items-center gap-2'>
-                  <span className='text-green-600 font-medium'>Completed</span>
+                  <span className='text-emerald-500 font-medium'>Completed</span>
                   <button
                     onClick={() => openPrescriptionModal(item)}
-                    className='text-primary border border-primary px-2.5 py-1 rounded hover:bg-primary hover:text-white transition-colors flex items-center gap-1 text-[11px]'
+                    title='Issue Digital Prescription'
+                    className='text-primary border border-primary px-2 py-0.5 rounded hover:bg-primary hover:text-white transition-colors flex items-center gap-1 text-[10px]'
                   >
                     <FileText className='w-3 h-3' />
-                    {item.hasPrescription ? 'Update Rx' : 'Write Rx'}
+                    {item.hasPrescription ? 'Rx' : '+Rx'}
                   </button>
                 </div>
               ) : (
                 <div className='flex items-center gap-2'>
                   <button
-                    onClick={() => completeAppointment(item._id)}
-                    title='Mark Complete'
-                    className='p-1 text-emerald-500 hover:text-emerald-700 transition-colors'
-                  >
-                    <CheckCircle className='w-5 h-5' />
-                  </button>
-                  <button
                     onClick={() => cancelAppointment(item._id)}
                     title='Cancel Booking'
-                    className='p-1 text-red-400 hover:text-red-600 transition-colors'
+                    className='w-8 h-8 rounded-full bg-red-50/80 hover:bg-red-100 text-red-400 hover:text-red-600 flex items-center justify-center transition-all'
                   >
-                    <XCircle className='w-5 h-5' />
+                    <X className='w-4 h-4' />
+                  </button>
+                  <button
+                    onClick={() => completeAppointment(item._id)}
+                    title='Mark Complete'
+                    className='w-8 h-8 rounded-full bg-green-50/80 hover:bg-green-100 text-emerald-500 hover:text-emerald-700 flex items-center justify-center transition-all'
+                  >
+                    <Check className='w-4 h-4' />
                   </button>
                 </div>
               )}
@@ -184,9 +195,10 @@ const DoctorAppointments = () => {
         ))}
       </div>
 
+      {/* Digital Prescription Modal */}
       {activePrescriptionAppt && (
         <div className='fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50'>
-          <div className='bg-white rounded-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-scroll shadow-2xl'>
+          <div className='bg-white rounded-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto shadow-2xl'>
             <div className='flex justify-between items-center border-b pb-3 mb-4'>
               <div>
                 <h3 className='text-lg font-bold text-gray-900'>Issue Digital Prescription</h3>
@@ -196,14 +208,14 @@ const DoctorAppointments = () => {
               </div>
               <button
                 onClick={() => setActivePrescriptionAppt(null)}
-                className='text-gray-400 hover:text-gray-600 text-lg'
+                className='text-gray-400 hover:text-gray-600 text-lg p-1'
               >
                 ✕
               </button>
             </div>
 
             {prescriptionMessage && (
-              <div className='mb-4 p-3 bg-indigo-50 text-primary rounded text-sm'>
+              <div className='mb-4 p-3 bg-indigo-50 text-primary rounded-lg text-sm'>
                 {prescriptionMessage}
               </div>
             )}
@@ -217,7 +229,7 @@ const DoctorAppointments = () => {
                   onChange={(e) => setDiagnosis(e.target.value)}
                   placeholder='e.g. Acute Viral Bronchitis / Skin Rash'
                   required
-                  className='w-full border rounded-lg p-2.5'
+                  className='w-full border rounded-lg p-2.5 text-sm'
                 />
               </div>
 
@@ -298,7 +310,7 @@ const DoctorAppointments = () => {
                   value={advice}
                   onChange={(e) => setAdvice(e.target.value)}
                   placeholder='e.g. Drink plenty of warm fluids, rest for 3 days, follow-up if fever persists.'
-                  className='w-full border rounded-lg p-2.5'
+                  className='w-full border rounded-lg p-2.5 text-sm'
                 />
               </div>
 
@@ -306,14 +318,14 @@ const DoctorAppointments = () => {
                 <button
                   type='button'
                   onClick={() => setActivePrescriptionAppt(null)}
-                  className='px-5 py-2 border rounded-full hover:bg-gray-100 transition-colors'
+                  className='px-5 py-2 border rounded-full hover:bg-gray-100 transition-colors text-sm'
                 >
                   Cancel
                 </button>
                 <button
                   type='submit'
                   disabled={savingPrescription}
-                  className='px-6 py-2 bg-primary text-white rounded-full hover:opacity-90 transition-all disabled:opacity-60'
+                  className='px-6 py-2 bg-primary text-white rounded-full hover:bg-[#4d5ee8] transition-all disabled:opacity-60 text-sm font-medium'
                 >
                   {savingPrescription ? 'Saving...' : 'Issue Prescription'}
                 </button>

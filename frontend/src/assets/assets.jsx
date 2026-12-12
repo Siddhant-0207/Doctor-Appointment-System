@@ -43,146 +43,146 @@ export const specialityData = [
 export const doctors = [
   {
     _id: 'doc1',
-    name: 'Dr. Richard James',
+    name: 'Dr. Rajesh Sharma',
     image: doc1,
     speciality: 'General physician',
-    degree: 'MBBS',
+    degree: 'MBBS, MD',
     experience: '4 Years',
-    about: 'Dr. Richard has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
-    fees: 50,
-    address: { line1: '17th Cross, Richmond', line2: 'Circle, Ring Road, London' }
+    about: 'Dr. Rajesh has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+    fees: 350,
+    address: { line1: '17th Cross, Indiranagar', line2: 'Near Metro Station, Bengaluru' }
   },
   {
     _id: 'doc2',
-    name: 'Dr. Emily Larson',
+    name: 'Dr. Ananya Iyer',
     image: doc2,
     speciality: 'Gynecologist',
-    degree: 'MBBS',
-    experience: '3 Years',
-    about: 'Dr. Emily has a strong commitment to delivering comprehensive medical care.',
-    fees: 60,
-    address: { line1: '27th Cross, Richmond', line2: 'Circle, Ring Road, London' }
+    degree: 'MBBS, MS (OB-GYN)',
+    experience: '5 Years',
+    about: 'Dr. Ananya is dedicated to comprehensive women\'s health, reproductive wellness, and advanced prenatal care.',
+    fees: 450,
+    address: { line1: 'Linking Road, Bandra West', line2: 'Opposite National College, Mumbai' }
   },
   {
     _id: 'doc3',
-    name: 'Dr. Sarah Patel',
+    name: 'Dr. Sneha Patel',
     image: doc3,
     speciality: 'Dermatologist',
-    degree: 'MBBS',
-    experience: '1 Years',
-    about: 'Dr. Sarah focuses on skincare and dermatology treatments.',
-    fees: 30,
-    address: { line1: '37th Cross, Richmond', line2: 'Circle, Ring Road, London' }
+    degree: 'MBBS, MD (Dermatology)',
+    experience: '3 Years',
+    about: 'Dr. Sneha specializes in modern dermatology, clinical skincare therapies, and hair restoration.',
+    fees: 400,
+    address: { line1: 'C-Scheme, Ashok Marg', line2: 'Near Statue Circle, Jaipur' }
   },
   {
     _id: 'doc4',
-    name: 'Dr. Christopher Lee',
+    name: 'Dr. Rohan Verma',
     image: doc4,
     speciality: 'Pediatricians',
-    degree: 'MBBS',
-    experience: '2 Years',
-    about: 'Dr. Christopher loves working with children and toddlers.',
-    fees: 40,
-    address: { line1: '47th Cross, Richmond', line2: 'Circle, Ring Road, London' }
+    degree: 'MBBS, DCH',
+    experience: '4 Years',
+    about: 'Dr. Rohan loves working with children and toddlers, ensuring compassionate pediatric and adolescent care.',
+    fees: 350,
+    address: { line1: 'Sector 17-C, City Centre', line2: 'Near Parade Ground, Chandigarh' }
   },
   {
     _id: 'doc5',
-    name: 'Dr. Olivia Carter',
+    name: 'Dr. Meera Nambiar',
     image: doc5,
     speciality: 'Neurologist',
-    degree: 'MBBS, MD',
+    degree: 'MBBS, DM (Neurology)',
     experience: '6 Years',
-    about: 'Dr. Olivia is an expert in diagnosing and treating disorders of the nervous system.',
-    fees: 80,
-    address: { line1: '55th Avenue, Health City', line2: 'East Wing, London' }
+    about: 'Dr. Meera is an expert in diagnosing and treating complex neurological disorders, epilepsy, and migraines.',
+    fees: 500,
+    address: { line1: 'Panampilly Nagar, Main Avenue', line2: 'Near Regional Office, Kochi' }
   },
   {
     _id: 'doc6',
-    name: 'Dr. Andrew Williams',
+    name: 'Dr. Alok Mukherjee',
     image: doc6,
     speciality: 'Gastroenterologist',
-    degree: 'MBBS, MS',
+    degree: 'MBBS, DM (Gastroenterology)',
     experience: '5 Years',
-    about: 'Dr. Andrew provides comprehensive care for digestive system disorders.',
-    fees: 70,
-    address: { line1: '12th Block, Medcenter', line2: 'West Wing, London' }
+    about: 'Dr. Alok provides comprehensive medical diagnosis and care for digestive, liver, and gut disorders.',
+    fees: 450,
+    address: { line1: 'Ballygunge Circular Road', line2: 'Near Phari, South Kolkata' }
   },
   {
     _id: 'doc7',
-    name: 'Dr. Michael Brown',
+    name: 'Dr. Manoj Kumar',
     image: doc7,
     speciality: 'General physician',
-    degree: 'MBBS',
+    degree: 'MBBS, DNB (Family Medicine)',
     experience: '8 Years',
-    about: 'Dr. Michael ensures you maintain optimal health with preventive checkups.',
-    fees: 55,
-    address: { line1: '21st Street, Kingsway', line2: 'Central Park, London' }
+    about: 'Dr. Manoj ensures patients achieve optimal health through regular preventive checkups and lifestyle counseling.',
+    fees: 300,
+    address: { line1: 'Hazratganj, MG Marg', line2: 'Near General Post Office, Lucknow' }
   },
   {
     _id: 'doc8',
-    name: 'Dr. Anthony Green',
+    name: 'Dr. Amit Deshmukh',
     image: doc8,
     speciality: 'Neurologist',
-    degree: 'MBBS, MD',
+    degree: 'MBBS, MD, DM',
     experience: '10 Years',
-    about: 'Dr. Anthony is a seasoned neurologist specializing in complex brain conditions.',
-    fees: 90,
-    address: { line1: 'Park Avenue, Queen St', line2: 'Sector 5, London' }
+    about: 'Dr. Amit is a senior neurologist specializing in neurovascular interventions and chronic headache management.',
+    fees: 500,
+    address: { line1: 'Koregaon Park, North Main Road', line2: 'Near Lane 5, Pune' }
   },
   {
     _id: 'doc9',
-    name: 'Dr. Sophia Miller',
+    name: 'Dr. Shalini Kapoor',
     image: doc9,
     speciality: 'Gynecologist',
-    degree: 'MBBS, DGO',
+    degree: 'MBBS, MS, DGO',
     experience: '7 Years',
-    about: 'Dr. Sophia specializes in women’s health and prenatal care.',
-    fees: 75,
-    address: { line1: 'Baker Street, North', line2: 'Suite 2B, London' }
+    about: 'Dr. Shalini specializes in high-risk pregnancies, adolescent gynecology, and reproductive wellness.',
+    fees: 400,
+    address: { line1: 'Connaught Place, Barakhamba Road', line2: 'Near Metro Gate 2, New Delhi' }
   },
   {
     _id: 'doc10',
-    name: 'Dr. James Wilson',
+    name: 'Dr. Jayesh Mehta',
     image: doc10,
     speciality: 'Dermatologist',
-    degree: 'MBBS, MD',
+    degree: 'MBBS, MD (Skin & VD)',
     experience: '5 Years',
-    about: 'Dr. James is dedicated to providing advanced skincare solutions and cosmetic treatments.',
-    fees: 65,
-    address: { line1: '9th Lane, Greenfield', line2: 'West End, London' }
+    about: 'Dr. Jayesh is dedicated to providing advanced clinical skincare solutions, allergy treatment, and aesthetic care.',
+    fees: 450,
+    address: { line1: 'CG Road, Navrangpura', line2: 'Opposite Municipal Market, Ahmedabad' }
   },
   {
     _id: 'doc11',
-    name: 'Dr. Laura Mitchell',
+    name: 'Dr. Radhika Sen',
     image: doc11,
     speciality: 'Gynecologist',
     degree: 'MBBS, DGO',
     experience: '4 Years',
-    about: 'Dr. Laura specializes in women health and reproductive medicine.',
-    fees: 55,
-    address: { line1: '14th Cross, Oakwood', line2: 'South Park, London' }
+    about: 'Dr. Radhika specializes in women\'s health, preventative oncology screenings, and maternal care.',
+    fees: 350,
+    address: { line1: 'Salt Lake, Sector 2', line2: 'Near Karunamoyee, Kolkata' }
   },
   {
     _id: 'doc12',
     name: 'Dr. Arjun Mehta',
     image: doc12,
     speciality: 'Pediatricians',
-    degree: 'MBBS, DCH',
+    degree: 'MBBS, DCH, DNB',
     experience: '3 Years',
-    about: 'Dr. Arjun is passionate about child healthcare and early development.',
-    fees: 45,
-    address: { line1: '3rd Block, Sunrise', line2: 'North Gate, London' }
+    about: 'Dr. Arjun is passionate about neonatal and child healthcare, developmental milestones, and immunizations.',
+    fees: 350,
+    address: { line1: 'Vijay Nagar, AB Road', line2: 'Near Scheme No. 54, Indore' }
   },
   {
     _id: 'doc13',
-    name: 'Dr. Daniel Martinez',
+    name: 'Dr. Devendra Rathore',
     image: doc13,
     speciality: 'General physician',
     degree: 'MBBS',
     experience: '6 Years',
-    about: 'Dr. Daniel provides holistic primary care with a focus on patient wellness.',
-    fees: 50,
-    address: { line1: 'Elm Street, Downtown', line2: 'Block A, London' }
+    about: 'Dr. Devendra provides holistic primary care with a focus on chronic disease management and wellness.',
+    fees: 300,
+    address: { line1: 'Jubilee Hills, Road No. 36', line2: 'Near Peddamma Temple, Hyderabad' }
   },
   {
     _id: 'doc14',
@@ -191,8 +191,8 @@ export const doctors = [
     speciality: 'Gastroenterologist',
     degree: 'MBBS, DM',
     experience: '9 Years',
-    about: 'Dr. Priya is an expert in diagnosing and treating gastrointestinal conditions.',
-    fees: 85,
-    address: { line1: 'Maple Road, Central', line2: 'Tower B, London' }
+    about: 'Dr. Priya is an expert in diagnosing and treating advanced gastrointestinal, pancreatic, and biliary conditions.',
+    fees: 500,
+    address: { line1: 'Anna Nagar, 2nd Avenue', line2: 'Near Roundtana, Chennai' }
   }
 ];

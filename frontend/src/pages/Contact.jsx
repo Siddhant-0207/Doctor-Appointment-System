@@ -18,10 +18,10 @@ const Contact = () => {
         <div className='flex flex-col justify-center items-start gap-6'>
           <p className='font-semibold text-lg text-gray-700'>OUR CLINIC HEADQUARTERS</p>
           <p className='text-gray-500 leading-relaxed'>
-            54709 CarePoint Health Plaza <br /> Suite 350, Medical District, London
+            Plot No. 42, CarePoint Health Tower <br /> Sector 18, Cyber City, Gurugram, NCR
           </p>
           <p className='text-gray-500 leading-relaxed'>
-            Tel: (415) 555-0132 <br /> Email: support@carepoint.com
+            Tel: +91 (080) 4567-8900 <br /> Email: support@carepoint.in
           </p>
           <p className='font-semibold text-lg text-gray-700'>CAREERS AT CAREPOINT</p>
           <p className='text-gray-500'>Learn more about our clinical teams and engineering job openings.</p>

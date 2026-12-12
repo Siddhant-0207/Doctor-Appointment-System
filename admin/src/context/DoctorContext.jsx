@@ -39,6 +39,7 @@ const DoctorContextProvider = ({ children }) => {
       );
       if (data.success) {
         getAppointments();
+        getDashData();
       }
     } catch (error) {
       console.error(error);
@@ -55,6 +56,7 @@ const DoctorContextProvider = ({ children }) => {
       );
       if (data.success) {
         getAppointments();
+        getDashData();
       }
     } catch (error) {
       console.error(error);
@@ -81,14 +83,17 @@ const DoctorContextProvider = ({ children }) => {
   const getProfileData = useCallback(async () => {
     if (!dToken) return;
     try {
+      setLoading(true);
       const { data } = await axios.get(`${backendUrl}/api/doctor/profile`, {
         headers: { token: dToken }
       });
       if (data.success) {
-        setProfileData(data.profile);
+        setProfileData(data.profile || data.profileData);
       }
     } catch (error) {
       console.error(error);
+    } finally {
+      setLoading(false);
     }
   }, [dToken, backendUrl]);
 
@@ -113,6 +118,7 @@ const DoctorContextProvider = ({ children }) => {
     profileData,
     setProfileData,
     getProfileData,
+    getDoctorProfile: getProfileData,
     doctorLogout,
     loading
   };

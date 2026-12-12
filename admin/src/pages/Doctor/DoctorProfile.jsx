@@ -4,7 +4,7 @@ import { DoctorContext } from '../../context/DoctorContext';
 import { AppContext } from '../../context/AppContext';
 
 const DoctorProfile = () => {
-  const { dToken, profileData, setProfileData, getDoctorProfile, backendUrl } =
+  const { dToken, profileData, setProfileData, getProfileData, backendUrl } =
     useContext(DoctorContext);
   const { currencySymbol } = useContext(AppContext);
 
@@ -15,9 +15,9 @@ const DoctorProfile = () => {
 
   useEffect(() => {
     if (dToken) {
-      getDoctorProfile();
+      getProfileData();
     }
-  }, [dToken, getDoctorProfile]);
+  }, [dToken, getProfileData]);
 
   const updateProfile = async () => {
     try {
@@ -39,7 +39,7 @@ const DoctorProfile = () => {
       if (data.success) {
         setMessage('Profile updated successfully');
         setIsEdit(false);
-        getDoctorProfile();
+        getProfileData();
       } else {
         setError(data.message || 'Update failed');
       }
@@ -52,48 +52,52 @@ const DoctorProfile = () => {
   };
 
   if (!profileData) {
-    return <div className='m-5 text-gray-500'>Loading doctor profile...</div>;
+    return <div className='m-6 text-gray-500 text-sm'>Loading doctor profile...</div>;
   }
 
   return (
-    <div className='m-5'>
-      <div className='flex flex-col gap-4 m-5 max-w-2xl'>
-        {message && (
-          <div className='p-3 bg-green-50 text-green-700 rounded text-sm border border-green-200'>
-            {message}
-          </div>
-        )}
-        {error && (
-          <div className='p-3 bg-red-50 text-red-600 rounded text-sm border border-red-200'>
-            {error}
-          </div>
-        )}
+    <div className='m-4 sm:m-6 max-w-4xl'>
+      {message && (
+        <div className='mb-4 p-3 bg-green-50 text-green-700 rounded-lg text-sm border border-green-200'>
+          {message}
+        </div>
+      )}
+      {error && (
+        <div className='mb-4 p-3 bg-red-50 text-red-600 rounded-lg text-sm border border-red-200'>
+          {error}
+        </div>
+      )}
 
-        <div>
+      <div className='flex flex-col gap-6'>
+        {/* Doctor Image Container matching Photo 4 */}
+        <div className='w-64 h-64 sm:w-72 sm:h-72 bg-primary rounded-2xl overflow-hidden flex items-end justify-center shadow-md'>
           <img
-            className='bg-primary/80 w-full sm:max-w-64 rounded-xl object-cover'
+            className='w-full h-full object-cover object-top'
             src={profileData.image || '/doctors/doc1.png'}
             alt=''
           />
         </div>
 
-        <div className='flex-1 border border-stone-200 rounded-xl p-8 py-7 bg-white shadow-sm'>
-          <p className='flex items-center gap-2 text-3xl font-medium text-gray-700'>
+        {/* Doctor Information Card matching Photo 4 */}
+        <div className='border border-gray-100 rounded-2xl p-6 sm:p-8 bg-white shadow-sm'>
+          {/* Doctor Name */}
+          <p className='text-2xl sm:text-3xl font-semibold text-gray-800 tracking-tight'>
             {profileData.name}
           </p>
+
+          {/* Speciality & Experience */}
           <div className='flex items-center gap-2 mt-1 text-gray-600 text-sm'>
             <p>
               {profileData.degree} - {profileData.speciality}
             </p>
-            <button className='py-0.5 px-2 border text-xs rounded-full'>
+            <span className='py-0.5 px-2.5 border text-xs rounded-full border-gray-300 text-gray-600 font-medium'>
               {profileData.experience}
-            </button>
+            </span>
           </div>
 
-          <div>
-            <p className='flex items-center gap-1 text-sm font-medium text-neutral-800 mt-3'>
-              About:
-            </p>
+          {/* About Section */}
+          <div className='mt-4'>
+            <p className='text-sm font-semibold text-gray-800'>About :</p>
             {isEdit ? (
               <textarea
                 onChange={(e) =>
@@ -101,16 +105,19 @@ const DoctorProfile = () => {
                 }
                 value={profileData.about}
                 rows={4}
-                className='w-full border rounded p-2 text-sm mt-1'
+                className='w-full border rounded-lg p-2.5 text-sm mt-1.5 focus:outline-none focus:border-primary'
               />
             ) : (
-              <p className='text-sm text-gray-600 max-w-[700px] mt-1'>{profileData.about}</p>
+              <p className='text-sm text-gray-600 max-w-2xl mt-1.5 leading-relaxed'>
+                {profileData.about}
+              </p>
             )}
           </div>
 
+          {/* Appointment Fee */}
           <p className='text-gray-600 font-medium mt-4 text-sm'>
             Appointment fee:{' '}
-            <span className='text-gray-800 font-semibold'>
+            <span className='text-gray-900 font-semibold'>
               {currencySymbol}{' '}
               {isEdit ? (
                 <input
@@ -119,7 +126,7 @@ const DoctorProfile = () => {
                     setProfileData((prev) => ({ ...prev, fees: e.target.value }))
                   }
                   value={profileData.fees}
-                  className='border rounded px-2 py-0.5 w-24 ml-1'
+                  className='border rounded px-2 py-0.5 w-24 ml-1 text-sm'
                 />
               ) : (
                 profileData.fees
@@ -127,11 +134,12 @@ const DoctorProfile = () => {
             </span>
           </p>
 
-          <div className='flex gap-2 py-2 text-sm'>
-            <p className='font-medium text-gray-700'>Address:</p>
-            <div className='text-xs text-gray-600'>
+          {/* Address */}
+          <div className='flex gap-2 py-2 text-sm mt-1'>
+            <p className='font-semibold text-gray-700'>Address:</p>
+            <div className='text-xs text-gray-600 leading-relaxed'>
               {isEdit ? (
-                <div className='flex flex-col gap-1'>
+                <div className='flex flex-col gap-1.5'>
                   <input
                     type='text'
                     onChange={(e) =>
@@ -141,7 +149,8 @@ const DoctorProfile = () => {
                       }))
                     }
                     value={profileData.address?.line1 || ''}
-                    className='border rounded px-2 py-0.5'
+                    className='border rounded px-2.5 py-1 text-xs'
+                    placeholder='Address line 1'
                   />
                   <input
                     type='text'
@@ -152,7 +161,8 @@ const DoctorProfile = () => {
                       }))
                     }
                     value={profileData.address?.line2 || ''}
-                    className='border rounded px-2 py-0.5'
+                    className='border rounded px-2.5 py-1 text-xs'
+                    placeholder='Address line 2'
                   />
                 </div>
               ) : (
@@ -165,29 +175,31 @@ const DoctorProfile = () => {
             </div>
           </div>
 
-          <div className='flex gap-1.5 pt-2 items-center text-sm'>
+          {/* Availability Checkbox */}
+          <div className='flex gap-2 pt-3 items-center text-sm'>
             <input
               onChange={() =>
                 isEdit &&
                 setProfileData((prev) => ({ ...prev, available: !prev.available }))
               }
-              checked={profileData.available}
+              checked={profileData.available !== false}
               type='checkbox'
               id='available-check'
               disabled={!isEdit}
-              className='cursor-pointer accent-primary'
+              className='cursor-pointer accent-primary w-4 h-4'
             />
-            <label htmlFor='available-check' className='cursor-pointer text-gray-700'>
+            <label htmlFor='available-check' className='cursor-pointer text-gray-700 text-xs font-medium'>
               Available for consultations
             </label>
           </div>
 
+          {/* Action Button */}
           <div className='mt-6'>
             {isEdit ? (
               <button
                 onClick={updateProfile}
                 disabled={saving}
-                className='px-6 py-2 border border-primary text-sm rounded-full hover:bg-primary hover:text-white transition-all disabled:opacity-60'
+                className='px-8 py-2 bg-primary text-white text-sm rounded-full hover:bg-[#4d5ee8] transition-all disabled:opacity-60 font-medium'
               >
                 {saving ? 'Saving...' : 'Save Profile'}
               </button>
@@ -198,7 +210,7 @@ const DoctorProfile = () => {
                   setMessage('');
                   setError('');
                 }}
-                className='px-6 py-2 border border-primary text-sm rounded-full hover:bg-primary hover:text-white transition-all'
+                className='px-8 py-2 border border-primary text-sm rounded-full text-primary hover:bg-primary hover:text-white transition-all font-medium'
               >
                 Edit
               </button>

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import { io } from 'socket.io-client';
+import { doctors as defaultDoctors } from '../assets/assets';
 
 export const AppContext = createContext();
 
@@ -9,13 +10,13 @@ const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 const AppContextProvider = ({ children }) => {
   const [token, setToken] = useState(() => localStorage.getItem('carepoint_token') || '');
   const [userData, setUserData] = useState(null);
-  const [doctors, setDoctors] = useState([]);
+  const [doctors, setDoctors] = useState(defaultDoctors);
   const [doctorsLoading, setDoctorsLoading] = useState(false);
   const [doctorsError, setDoctorsError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
   const [notifications, setNotifications] = useState([]);
 
-  const currencySymbol = '$';
+  const currencySymbol = '₹';
 
   const addNotification = (message, type = 'info') => {
     const id = Date.now() + Math.random();
@@ -56,10 +57,10 @@ const AppContextProvider = ({ children }) => {
     setDoctorsError('');
     try {
       const { data } = await axios.get(`${backendUrl}/api/doctor/list`, { params });
-      if (data.success) {
-        setDoctors(data.doctors || []);
+      if (data.success && Array.isArray(data.doctors) && data.doctors.length > 0) {
+        setDoctors(data.doctors);
       } else {
-        setDoctorsError(data.message || 'Failed to load doctors');
+        setDoctors((prev) => (prev && prev.length > 0 ? prev : defaultDoctors));
       }
     } catch (error) {
       console.error(error);
